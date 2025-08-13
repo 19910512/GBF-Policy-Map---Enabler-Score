@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>GBF Enabler Dashboard</title>
+<script src="https://assets.pyecharts.org/assets/echarts.min.js"></script>
+<script src="https://assets.pyecharts.org/assets/maps/world.js"></script>
+<style>
+body{font-family:Arial, sans-serif;margin:0;padding:0;background:#f6f7fb;}
+.header{padding:12px 16px;background:#0b5cff;color:#fff;}
+.container{display:flex;gap:16px;padding:14px;}
+.left{width:260px;}
+.right{flex:1;}
+h2{margin:0;font-size:20px;}
+.section{margin-bottom:16px;}
+label{font-weight:600;display:block;margin-bottom:6px;}
+select, input[type="search"]{width:100%;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;background:#fff;}
+.mapwrap{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px;}
+/* Capsule legend under the map, centered, shorter */
+.capsule-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px;}
+.capsule-title{font-weight:700;color:#111827;}
+.capsule-row{display:flex;align-items:center;gap:10px;justify-content:center;width:100%;}
+.capsule-label{min-width:60px;text-align:center;font-weight:700;color:#111827;}
+.capsule{width:210px;max-width:35%;height:16px;border-radius:9999px;
+  background:linear-gradient(90deg,#E6F6FF,#ADC8FF,#5B8FF9,#1E3A8A);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.2); border:1px solid #0000001a;}
+/* Click info pill */
+.info-pill{margin-top:10px; display:none; justify-content:center;}
+.info-badge{background:#0b5cff; color:#fff; padding:6px 10px; border-radius:9999px; font-weight:600;}
+.tablewrap{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px;max-height:560px;overflow:auto;}
+table{border-collapse:collapse;width:100%;}
+th, td{border:1px solid #e5e7eb;padding:8px;font-size:14px;}
+thead th{background:#f7f8fa;position:sticky;top:0;}
+.small{font-size:12px;color:#475569;}
+</style>
+</head>
+<body>
+<div class="header"><h2>GBF Enabler Dashboard</h2></div>
+<div class="container">
+  <div class="left">
+    <div class="section">
+      <label>Continent filter</label>
+      <select id="continentSelect">
+        <option value="World">World (All)</option>
+        <option value="Africa">Africa</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="North America">North America</option>
+        <option value="Oceania">Oceania</option>
+        <option value="South America">South America</option>
+      </select>
+      <div class="small" style="margin-top:8px;">Switch a continent to zoom in and show only that region. Ranking syncs accordingly.</div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="mapwrap">
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome-pyecharts</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/maps/world.js"></script>
+
+    
+</head>
+<body >
+    <div id="gbf_map" class="chart-container" style="width:1200px; height:650px; "></div>
+    <script>
+        var chart_gbf_map = echarts.init(
+            document.getElementById('gbf_map'), 'white', {renderer: 'canvas'});
+        var option_gbf_map = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "color": [
+        "#5470c6",
+        "#91cc75",
+        "#fac858",
+        "#ee6666",
+        "#73c0de",
+        "#3ba272",
+        "#fc8452",
+        "#9a60b4",
+        "#ea7ccc"
+    ],
+    "series": [
+        {
+            "type": "map",
+            "name": "GBF Score",
+            "label": {
+                "show": false,
+                "margin": 8,
+                "valueAnimation": false
+            },
+            "map": "world",
+            "data": [
+                {
+                    "name": "Denmark",
+                    "value": 100.0
+                },
+                {
+                    "name": "Belgium",
+                    "value": 91.0
+                },
+                {
+                    "name": "France",
+                    "value": 91.0
+                },
+                {
+                    "name": "Germany",
+                    "value": 91.0
+                },
+                {
+                    "name": "Ireland",
+                    "value": 91.0
+                },
+                {
+                    "name": "Italy",
+                    "value": 91.0
+                },
+                {
+                    "name": "Netherlands",
+                    "value": 91.0
+                },
+                {
+                    "name": "United Kingdom",
+                    "value": 91.0
+                },
+                {
+                    "name": "Hungary",
+                    "value": 90.0
+                },
+                {
+                    "name": "Norway",
+                    "value": 90.0
+                },
+                {
+                    "name": "United States",
+                    "value": 86.0
+                },
+                {
+                    "name": "Canada",
+                    "value": 83.0
+                },
+                {
+                    "name": "Spain",
+                    "value": 81.0
+                },
+                {
+                    "name": "Poland",
+                    "value": 80.0
+                },
+                {
+                    "name": "Portugal",
+                    "value": 80.0
+                },
+                {
+                    "name": "Sweden",
+                    "value": 80.0
+                },
+                {
+                    "name": "China",
+                    "value": 71.0
+                },
+                {
+                    "name": "Greece",
+                    "value": 71.0
+                },
+                {
+                    "name": "Iceland",
+                    "value": 71.0
+                },
+                {
+                    "name": "Australia",
+                    "value": 67.0
+                },
+                {
+                    "name": "Bulgaria",
+                    "value": 66.0
+                },
+                {
+                    "name": "Cyprus",
+                    "value": 66.0
+                },
+                {
+                    "name": "Latvia",
+                    "value": 66.0
+                },
+                {
+                    "name": "Romania",
+                    "value": 66.0
+                },
+                {
+                    "name": "Slovakia",
+                    "value": 66.0
+                },
+                {
+                    "name": "Switzerland",
+                    "value": 62.0
+                },
+                {
+                    "name": "Austria",
+                    "value": 61.0
+                },
+                {
+                    "name": "Croatia",
+                    "value": 58.0
+                },
+                {
+                    "name": "New Zealand",
+                    "value": 57.0
+                },
+                {
+                    "name": "Czechia",
+                    "value": 46.0
+                },
+                {
+                    "name": "Estonia",
+                    "value": 46.0
+                },
+                {
+                    "name": "Finland",
+                    "value": 46.0
+                },
+                {
+                    "name": "Lithuania",
+                    "value": 46.0
+                },
+                {
+                    "name": "Slovenia",
+                    "value": 46.0
+                },
+                {
+                    "name": "Saudi Arabia",
+                    "value": 45.0
+                },
+                {
+                    "name": "Thailand",
+                    "value": 45.0
+                },
+                {
+                    "name": "Brazil",
+                    "value": 44.0
+                },
+                {
+                    "name": "Japan",
+                    "value": 41.0
+                },
+                {
+                    "name": "Mexico",
+                    "value": 39.0
+                },
+                {
+                    "name": "South Africa",
+                    "value": 39.0
+                },
+                {
+                    "name": "Luxembourg",
+                    "value": 36.0
+                },
+                {
+                    "name": "Malta",
+                    "value": 36.0
+                },
+                {
+                    "name": "Oman",
+                    "value": 35.0
+                },
+                {
+                    "name": "South Korea",
+                    "value": 32.0
+                },
+                {
+                    "name": "India",
+                    "value": 31.0
+                },
+                {
+                    "name": "Algeria",
+                    "value": 30.0
+                },
+                {
+                    "name": "Botswana",
+                    "value": 30.0
+                },
+                {
+                    "name": "Egypt",
+                    "value": 30.0
+                },
+                {
+                    "name": "Indonesia",
+                    "value": 30.0
+                },
+                {
+                    "name": "Malaysia",
+                    "value": 30.0
+                },
+                {
+                    "name": "Philippines",
+                    "value": 30.0
+                },
+                {
+                    "name": "Russia",
+                    "value": 30.0
+                },
+                {
+                    "name": "United Arab Emirates",
+                    "value": 30.0
+                },
+                {
+                    "name": "Vietnam",
+                    "value": 30.0
+                },
+                {
+                    "name": "Singapore",
+                    "value": 20.0
+                },
+                {
+                    "name": "Colombia",
+                    "value": 14.0
+                },
+                {
+                    "name": "Liechtenstein",
+                    "value": 12.0
+                },
+                {
+                    "name": "Argentina",
+                    "value": 9.0
+                },
+                {
+                    "name": "Djibouti",
+                    "value": 9.0
+                },
+                {
+                    "name": "Gabon",
+                    "value": 9.0
+                },
+                {
+                    "name": "Jordan",
+                    "value": 8.0
+                },
+                {
+                    "name": "Chile",
+                    "value": 5.0
+                },
+                {
+                    "name": "Israel",
+                    "value": 5.0
+                },
+                {
+                    "name": "Kenya",
+                    "value": 5.0
+                },
+                {
+                    "name": "Afghanistan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Albania",
+                    "value": 0.0
+                },
+                {
+                    "name": "Andorra",
+                    "value": 0.0
+                },
+                {
+                    "name": "Angola",
+                    "value": 0.0
+                },
+                {
+                    "name": "Antigua and Barbuda",
+                    "value": 0.0
+                },
+                {
+                    "name": "Armenia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Azerbaijan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Bahamas",
+                    "value": 0.0
+                },
+                {
+                    "name": "Bahrain",
+                    "value": 0.0
+                },
+                {
+                    "name": "Bangladesh",
+                    "value": 0.0
+                },
+                {
+                    "name": "Barbados",
+                    "value": 0.0
+                },
+                {
+                    "name": "Belarus",
+                    "value": 0.0
+                },
+                {
+                    "name": "Belize",
+                    "value": 0.0
+                },
+                {
+                    "name": "Benin",
+                    "value": 0.0
+                },
+                {
+                    "name": "Bhutan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Bolivia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Bosnia and Herzegovina",
+                    "value": 0.0
+                },
+                {
+                    "name": "Brunei",
+                    "value": 0.0
+                },
+                {
+                    "name": "Burkina Faso",
+                    "value": 0.0
+                },
+                {
+                    "name": "Burundi",
+                    "value": 0.0
+                },
+                {
+                    "name": "Cabo Verde",
+                    "value": 0.0
+                },
+                {
+                    "name": "Cambodia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Cameroon",
+                    "value": 0.0
+                },
+                {
+                    "name": "Central African Republic",
+                    "value": 0.0
+                },
+                {
+                    "name": "Chad",
+                    "value": 0.0
+                },
+                {
+                    "name": "Comoros",
+                    "value": 0.0
+                },
+                {
+                    "name": "Costa Rica",
+                    "value": 0.0
+                },
+                {
+                    "name": "Cuba",
+                    "value": 0.0
+                },
+                {
+                    "name": "Democratic Republic of the Congo",
+                    "value": 0.0
+                },
+                {
+                    "name": "Dominica",
+                    "value": 0.0
+                },
+                {
+                    "name": "Dominican Republic",
+                    "value": 0.0
+                },
+                {
+                    "name": "Ecuador",
+                    "value": 0.0
+                },
+                {
+                    "name": "El Salvador",
+                    "value": 0.0
+                },
+                {
+                    "name": "Equatorial Guinea",
+                    "value": 0.0
+                },
+                {
+                    "name": "Eritrea",
+                    "value": 0.0
+                },
+                {
+                    "name": "Eswatini",
+                    "value": 0.0
+                },
+                {
+                    "name": "Ethiopia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Falkland Islands",
+                    "value": 0.0
+                },
+                {
+                    "name": "Fiji",
+                    "value": 0.0
+                },
+                {
+                    "name": "Gambia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Georgia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Ghana",
+                    "value": 0.0
+                },
+                {
+                    "name": "Greenland",
+                    "value": 0.0
+                },
+                {
+                    "name": "Grenada",
+                    "value": 0.0
+                },
+                {
+                    "name": "Guatemala",
+                    "value": 0.0
+                },
+                {
+                    "name": "Guinea",
+                    "value": 0.0
+                },
+                {
+                    "name": "Guinea-Bissau",
+                    "value": 0.0
+                },
+                {
+                    "name": "Guyana",
+                    "value": 0.0
+                },
+                {
+                    "name": "Haiti",
+                    "value": 0.0
+                },
+                {
+                    "name": "Honduras",
+                    "value": 0.0
+                },
+                {
+                    "name": "Iran",
+                    "value": 0.0
+                },
+                {
+                    "name": "Iraq",
+                    "value": 0.0
+                },
+                {
+                    "name": "Ivory Coast",
+                    "value": 0.0
+                },
+                {
+                    "name": "Jamaica",
+                    "value": 0.0
+                },
+                {
+                    "name": "Kazakhstan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Kiribati",
+                    "value": 0.0
+                },
+                {
+                    "name": "Kosovo",
+                    "value": 0.0
+                },
+                {
+                    "name": "Kuwait",
+                    "value": 0.0
+                },
+                {
+                    "name": "Kyrgyzstan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Laos",
+                    "value": 0.0
+                },
+                {
+                    "name": "Lebanon",
+                    "value": 0.0
+                },
+                {
+                    "name": "Lesotho",
+                    "value": 0.0
+                },
+                {
+                    "name": "Liberia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Libya",
+                    "value": 0.0
+                },
+                {
+                    "name": "Madagascar",
+                    "value": 0.0
+                },
+                {
+                    "name": "Malawi",
+                    "value": 0.0
+                },
+                {
+                    "name": "Maldives",
+                    "value": 0.0
+                },
+                {
+                    "name": "Mali",
+                    "value": 0.0
+                },
+                {
+                    "name": "Marshall Islands",
+                    "value": 0.0
+                },
+                {
+                    "name": "Mauritania",
+                    "value": 0.0
+                },
+                {
+                    "name": "Mauritius",
+                    "value": 0.0
+                },
+                {
+                    "name": "Micronesia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Moldova",
+                    "value": 0.0
+                },
+                {
+                    "name": "Monaco",
+                    "value": 0.0
+                },
+                {
+                    "name": "Mongolia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Montenegro",
+                    "value": 0.0
+                },
+                {
+                    "name": "Morocco",
+                    "value": 0.0
+                },
+                {
+                    "name": "Mozambique",
+                    "value": 0.0
+                },
+                {
+                    "name": "Myanmar",
+                    "value": 0.0
+                },
+                {
+                    "name": "Namibia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Nauru",
+                    "value": 0.0
+                },
+                {
+                    "name": "Nepal",
+                    "value": 0.0
+                },
+                {
+                    "name": "Nicaragua",
+                    "value": 0.0
+                },
+                {
+                    "name": "Niger",
+                    "value": 0.0
+                },
+                {
+                    "name": "Nigeria",
+                    "value": 0.0
+                },
+                {
+                    "name": "North Korea",
+                    "value": 0.0
+                },
+                {
+                    "name": "North Macedonia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Pakistan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Palau",
+                    "value": 0.0
+                },
+                {
+                    "name": "Palestine",
+                    "value": 0.0
+                },
+                {
+                    "name": "Panama",
+                    "value": 0.0
+                },
+                {
+                    "name": "Papua New Guinea",
+                    "value": 0.0
+                },
+                {
+                    "name": "Paraguay",
+                    "value": 0.0
+                },
+                {
+                    "name": "Peru",
+                    "value": 0.0
+                },
+                {
+                    "name": "Qatar",
+                    "value": 0.0
+                },
+                {
+                    "name": "Republic of the Congo",
+                    "value": 0.0
+                },
+                {
+                    "name": "Rwanda",
+                    "value": 0.0
+                },
+                {
+                    "name": "Saint Kitts and Nevis",
+                    "value": 0.0
+                },
+                {
+                    "name": "Saint Lucia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Saint Vincent and the Grenadines",
+                    "value": 0.0
+                },
+                {
+                    "name": "Samoa",
+                    "value": 0.0
+                },
+                {
+                    "name": "San Marino",
+                    "value": 0.0
+                },
+                {
+                    "name": "Sao Tome and Principe",
+                    "value": 0.0
+                },
+                {
+                    "name": "Senegal",
+                    "value": 0.0
+                },
+                {
+                    "name": "Serbia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Seychelles",
+                    "value": 0.0
+                },
+                {
+                    "name": "Sierra Leone",
+                    "value": 0.0
+                },
+                {
+                    "name": "Somalia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Somaliland",
+                    "value": 0.0
+                },
+                {
+                    "name": "South Sudan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Sri Lanka",
+                    "value": 0.0
+                },
+                {
+                    "name": "Sudan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Suriname",
+                    "value": 0.0
+                },
+                {
+                    "name": "Syria",
+                    "value": 0.0
+                },
+                {
+                    "name": "Tajikistan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Tanzania",
+                    "value": 0.0
+                },
+                {
+                    "name": "Timor-Leste",
+                    "value": 0.0
+                },
+                {
+                    "name": "Togo",
+                    "value": 0.0
+                },
+                {
+                    "name": "Tonga",
+                    "value": 0.0
+                },
+                {
+                    "name": "Trinidad and Tobago",
+                    "value": 0.0
+                },
+                {
+                    "name": "Tunisia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Turkey",
+                    "value": 0.0
+                },
+                {
+                    "name": "Turkmenistan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Tuvalu",
+                    "value": 0.0
+                },
+                {
+                    "name": "Uganda",
+                    "value": 0.0
+                },
+                {
+                    "name": "Ukraine",
+                    "value": 0.0
+                },
+                {
+                    "name": "Uruguay",
+                    "value": 0.0
+                },
+                {
+                    "name": "Uzbekistan",
+                    "value": 0.0
+                },
+                {
+                    "name": "Vanuatu",
+                    "value": 0.0
+                },
+                {
+                    "name": "Vatican City",
+                    "value": 0.0
+                },
+                {
+                    "name": "Venezuela",
+                    "value": 0.0
+                },
+                {
+                    "name": "Western Sahara",
+                    "value": 0.0
+                },
+                {
+                    "name": "Yemen",
+                    "value": 0.0
+                },
+                {
+                    "name": "Zambia",
+                    "value": 0.0
+                },
+                {
+                    "name": "Zimbabwe",
+                    "value": 0.0
+                }
+            ],
+            "roam": true,
+            "aspectScale": 0.75,
+            "nameProperty": "name",
+            "selectedMode": false,
+            "zoom": 1,
+            "zlevel": 0,
+            "z": 2,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "mapValueCalculation": "sum",
+            "showLegendSymbol": false,
+            "emphasis": {},
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "GBF Score"
+            ],
+            "selected": {},
+            "show": false,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "textStyle": {
+            "fontSize": 14
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "text": "GBF Enabler \u2014 World",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ],
+    "toolbox": {
+        "show": true,
+        "orient": "horizontal",
+        "itemSize": 15,
+        "itemGap": 10,
+        "left": "80%",
+        "feature": {
+            "saveAsImage": {}
+        }
+    },
+    "visualMap": {
+        "show": false,
+        "type": "continuous",
+        "min": 0,
+        "max": 100,
+        "inRange": {
+            "color": [
+                "#E6F6FF",
+                "#ADC8FF",
+                "#5B8FF9",
+                "#1E3A8A"
+            ]
+        },
+        "calculable": true,
+        "inverse": false,
+        "splitNumber": 5,
+        "hoverLink": true,
+        "orient": "vertical",
+        "padding": 5,
+        "showLabel": true,
+        "itemWidth": 20,
+        "itemHeight": 140,
+        "borderWidth": 0
+    }
+};
+        chart_gbf_map.setOption(option_gbf_map);
+    </script>
+</body>
+</html>
+
+      <div class="capsule-wrap">
+        <div class="capsule-title">GBF Score</div>
+        <div class="capsule-row">
+          <div class="capsule-label" id="minLabel">0</div>
+          <div class="capsule"></div>
+          <div class="capsule-label" id="maxLabel">0</div>
+        </div>
+        <!-- 点击国家信息 -->
+        <div class="info-pill" id="countryInfoWrap">
+          <div class="info-badge" id="countryInfo"> </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;">
+        <div><b>Country Ranking</b></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="small">Search</span>
+          <input type="search" id="searchBox" placeholder="Type a country name..." />
+        </div>
+      </div>
+      <table id="rankTable" style="margin-top:8px;">
+        <thead>
+          <tr><th style="width:70px;">Rank</th><th>Country</th><th style="width:160px;">Continent</th><th style="width:140px;">GBF Score</th></tr>
+        </thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+const RANK_DATA = [{"Country": "Denmark", "Continent": "Europe", "GBF_Score": 100.0, "Rank": 1}, {"Country": "Belgium", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "France", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "Germany", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "Ireland", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "Italy", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "Netherlands", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "United Kingdom", "Continent": "Europe", "GBF_Score": 91.0, "Rank": 2}, {"Country": "Hungary", "Continent": "Europe", "GBF_Score": 90.0, "Rank": 9}, {"Country": "Norway", "Continent": "Europe", "GBF_Score": 90.0, "Rank": 9}, {"Country": "United States", "Continent": "North America", "GBF_Score": 86.0, "Rank": 11}, {"Country": "Canada", "Continent": "North America", "GBF_Score": 83.0, "Rank": 12}, {"Country": "Spain", "Continent": "Europe", "GBF_Score": 81.0, "Rank": 13}, {"Country": "Poland", "Continent": "Europe", "GBF_Score": 80.0, "Rank": 14}, {"Country": "Portugal", "Continent": "Europe", "GBF_Score": 80.0, "Rank": 14}, {"Country": "Sweden", "Continent": "Europe", "GBF_Score": 80.0, "Rank": 14}, {"Country": "China", "Continent": "Asia", "GBF_Score": 71.0, "Rank": 17}, {"Country": "Greece", "Continent": "Europe", "GBF_Score": 71.0, "Rank": 17}, {"Country": "Iceland", "Continent": "Europe", "GBF_Score": 71.0, "Rank": 17}, {"Country": "Australia", "Continent": "Oceania", "GBF_Score": 67.0, "Rank": 20}, {"Country": "Bulgaria", "Continent": "Europe", "GBF_Score": 66.0, "Rank": 21}, {"Country": "Cyprus", "Continent": "Asia", "GBF_Score": 66.0, "Rank": 21}, {"Country": "Latvia", "Continent": "Europe", "GBF_Score": 66.0, "Rank": 21}, {"Country": "Romania", "Continent": "Europe", "GBF_Score": 66.0, "Rank": 21}, {"Country": "Slovakia", "Continent": "Europe", "GBF_Score": 66.0, "Rank": 21}, {"Country": "Switzerland", "Continent": "Europe", "GBF_Score": 62.0, "Rank": 26}, {"Country": "Austria", "Continent": "Europe", "GBF_Score": 61.0, "Rank": 27}, {"Country": "Croatia", "Continent": "Europe", "GBF_Score": 58.0, "Rank": 28}, {"Country": "New Zealand", "Continent": "Oceania", "GBF_Score": 57.0, "Rank": 29}, {"Country": "Czechia", "Continent": "Europe", "GBF_Score": 46.0, "Rank": 30}, {"Country": "Estonia", "Continent": "Europe", "GBF_Score": 46.0, "Rank": 30}, {"Country": "Finland", "Continent": "Europe", "GBF_Score": 46.0, "Rank": 30}, {"Country": "Lithuania", "Continent": "Europe", "GBF_Score": 46.0, "Rank": 30}, {"Country": "Slovenia", "Continent": "Europe", "GBF_Score": 46.0, "Rank": 30}, {"Country": "Saudi Arabia", "Continent": "Asia", "GBF_Score": 45.0, "Rank": 35}, {"Country": "Thailand", "Continent": "Asia", "GBF_Score": 45.0, "Rank": 35}, {"Country": "Brazil", "Continent": "South America", "GBF_Score": 44.0, "Rank": 37}, {"Country": "Japan", "Continent": "Asia", "GBF_Score": 41.0, "Rank": 38}, {"Country": "Mexico", "Continent": "North America", "GBF_Score": 39.0, "Rank": 39}, {"Country": "South Africa", "Continent": "Africa", "GBF_Score": 39.0, "Rank": 39}, {"Country": "Luxembourg", "Continent": "Europe", "GBF_Score": 36.0, "Rank": 41}, {"Country": "Malta", "Continent": "Europe", "GBF_Score": 36.0, "Rank": 41}, {"Country": "Oman", "Continent": "Asia", "GBF_Score": 35.0, "Rank": 43}, {"Country": "South Korea", "Continent": "Asia", "GBF_Score": 32.0, "Rank": 44}, {"Country": "India", "Continent": "Asia", "GBF_Score": 31.0, "Rank": 45}, {"Country": "Algeria", "Continent": "Africa", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Botswana", "Continent": "Africa", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Egypt", "Continent": "Africa", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Indonesia", "Continent": "Asia", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Malaysia", "Continent": "Asia", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Philippines", "Continent": "Asia", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Russia", "Continent": "Europe", "GBF_Score": 30.0, "Rank": 46}, {"Country": "United Arab Emirates", "Continent": "Asia", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Vietnam", "Continent": "Asia", "GBF_Score": 30.0, "Rank": 46}, {"Country": "Singapore", "Continent": "Asia", "GBF_Score": 20.0, "Rank": 55}, {"Country": "Colombia", "Continent": "South America", "GBF_Score": 14.0, "Rank": 56}, {"Country": "Liechtenstein", "Continent": "Europe", "GBF_Score": 12.0, "Rank": 57}, {"Country": "Argentina", "Continent": "South America", "GBF_Score": 9.0, "Rank": 58}, {"Country": "Djibouti", "Continent": "Africa", "GBF_Score": 9.0, "Rank": 58}, {"Country": "Gabon", "Continent": "Africa", "GBF_Score": 9.0, "Rank": 58}, {"Country": "Jordan", "Continent": "Asia", "GBF_Score": 8.0, "Rank": 61}, {"Country": "Chile", "Continent": "South America", "GBF_Score": 5.0, "Rank": 62}, {"Country": "Israel", "Continent": "Asia", "GBF_Score": 5.0, "Rank": 62}, {"Country": "Kenya", "Continent": "Africa", "GBF_Score": 5.0, "Rank": 62}, {"Country": "Afghanistan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Albania", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Andorra", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Angola", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Antigua and Barbuda", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Armenia", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Azerbaijan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Bahamas", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Bahrain", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Bangladesh", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Barbados", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Belarus", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Belize", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Benin", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Bhutan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Bolivia", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Bosnia and Herzegovina", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Brunei", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Burkina Faso", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Burundi", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Cabo Verde", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Cambodia", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Cameroon", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Central African Republic", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Chad", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Comoros", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Costa Rica", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Cuba", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Democratic Republic of the Congo", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Dominica", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Dominican Republic", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Ecuador", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "El Salvador", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Equatorial Guinea", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Eritrea", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Eswatini", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Ethiopia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Falkland Islands", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Fiji", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Gambia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Georgia", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Ghana", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Greenland", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Grenada", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Guatemala", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Guinea", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Guinea-Bissau", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Guyana", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Haiti", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Honduras", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Iran", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Iraq", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Ivory Coast", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Jamaica", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Kazakhstan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Kiribati", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Kosovo", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Kuwait", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Kyrgyzstan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Laos", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Lebanon", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Lesotho", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Liberia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Libya", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Madagascar", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Malawi", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Maldives", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Mali", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Marshall Islands", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Mauritania", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Mauritius", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Micronesia", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Moldova", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Monaco", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Mongolia", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Montenegro", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Morocco", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Mozambique", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Myanmar", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Namibia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Nauru", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Nepal", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Nicaragua", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Niger", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Nigeria", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "North Korea", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "North Macedonia", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Pakistan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Palau", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Palestine", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Panama", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Papua New Guinea", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Paraguay", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Peru", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Qatar", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Republic of the Congo", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Rwanda", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Saint Kitts and Nevis", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Saint Lucia", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Saint Vincent and the Grenadines", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Samoa", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "San Marino", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Sao Tome and Principe", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Senegal", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Serbia", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Seychelles", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Sierra Leone", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Somalia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Somaliland", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "South Sudan", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Sri Lanka", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Sudan", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Suriname", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Syria", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Tajikistan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Tanzania", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Timor-Leste", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Togo", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Tonga", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Trinidad and Tobago", "Continent": "North America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Tunisia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Turkey", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Turkmenistan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Tuvalu", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Uganda", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Ukraine", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Uruguay", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Uzbekistan", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Vanuatu", "Continent": "Oceania", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Vatican City", "Continent": "Europe", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Venezuela", "Continent": "South America", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Western Sahara", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Yemen", "Continent": "Asia", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Zambia", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}, {"Country": "Zimbabwe", "Continent": "Africa", "GBF_Score": 0.0, "Rank": 65}];
+const CONT_LIST = ["Africa", "Asia", "Europe", "North America", "Oceania", "South America"];
+const CONT_COUNTRIES = {"World": ["Denmark", "Belgium", "France", "Germany", "Ireland", "Italy", "Netherlands", "United Kingdom", "Hungary", "Norway", "United States", "Canada", "Spain", "Poland", "Portugal", "Sweden", "China", "Greece", "Iceland", "Australia", "Bulgaria", "Cyprus", "Latvia", "Romania", "Slovakia", "Switzerland", "Austria", "Croatia", "New Zealand", "Czechia", "Estonia", "Finland", "Lithuania", "Slovenia", "Saudi Arabia", "Thailand", "Brazil", "Japan", "Mexico", "South Africa", "Luxembourg", "Malta", "Oman", "South Korea", "India", "Algeria", "Botswana", "Egypt", "Indonesia", "Malaysia", "Philippines", "Russia", "United Arab Emirates", "Vietnam", "Singapore", "Colombia", "Liechtenstein", "Argentina", "Djibouti", "Gabon", "Jordan", "Chile", "Israel", "Kenya", "Afghanistan", "Albania", "Andorra", "Angola", "Antigua and Barbuda", "Armenia", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Brunei", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Central African Republic", "Chad", "Comoros", "Costa Rica", "Cuba", "Democratic Republic of the Congo", "Dominica", "Dominican Republic", "Ecuador", "El Salvador", "Equatorial Guinea", "Eritrea", "Eswatini", "Ethiopia", "Falkland Islands", "Fiji", "Gambia", "Georgia", "Ghana", "Greenland", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Iran", "Iraq", "Ivory Coast", "Jamaica", "Kazakhstan", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Lebanon", "Lesotho", "Liberia", "Libya", "Madagascar", "Malawi", "Maldives", "Mali", "Marshall Islands", "Mauritania", "Mauritius", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Qatar", "Republic of the Congo", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Somalia", "Somaliland", "South Sudan", "Sri Lanka", "Sudan", "Suriname", "Syria", "Tajikistan", "Tanzania", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Western Sahara", "Yemen", "Zambia", "Zimbabwe"], "Africa": ["South Africa", "Algeria", "Botswana", "Egypt", "Djibouti", "Gabon", "Kenya", "Angola", "Benin", "Burkina Faso", "Burundi", "Cabo Verde", "Cameroon", "Central African Republic", "Chad", "Comoros", "Democratic Republic of the Congo", "Equatorial Guinea", "Eritrea", "Eswatini", "Ethiopia", "Gambia", "Ghana", "Guinea", "Guinea-Bissau", "Ivory Coast", "Lesotho", "Liberia", "Libya", "Madagascar", "Malawi", "Mali", "Mauritania", "Mauritius", "Morocco", "Mozambique", "Namibia", "Niger", "Nigeria", "Republic of the Congo", "Rwanda", "Sao Tome and Principe", "Senegal", "Seychelles", "Sierra Leone", "Somalia", "South Sudan", "Sudan", "Tanzania", "Togo", "Tunisia", "Uganda", "Western Sahara", "Zambia", "Zimbabwe"], "Asia": ["China", "Cyprus", "Saudi Arabia", "Thailand", "Japan", "Oman", "South Korea", "India", "Indonesia", "Malaysia", "Philippines", "United Arab Emirates", "Vietnam", "Singapore", "Jordan", "Israel", "Afghanistan", "Armenia", "Azerbaijan", "Bahrain", "Bangladesh", "Bhutan", "Brunei", "Cambodia", "Georgia", "Iran", "Iraq", "Kazakhstan", "Kuwait", "Kyrgyzstan", "Laos", "Lebanon", "Maldives", "Mongolia", "Myanmar", "Nepal", "North Korea", "Pakistan", "Palestine", "Qatar", "Sri Lanka", "Syria", "Tajikistan", "Timor-Leste", "Turkey", "Turkmenistan", "Uzbekistan", "Yemen"], "Europe": ["Denmark", "Belgium", "France", "Germany", "Ireland", "Italy", "Netherlands", "United Kingdom", "Hungary", "Norway", "Spain", "Poland", "Portugal", "Sweden", "Greece", "Iceland", "Bulgaria", "Latvia", "Romania", "Slovakia", "Switzerland", "Austria", "Croatia", "Czechia", "Estonia", "Finland", "Lithuania", "Slovenia", "Luxembourg", "Malta", "Russia", "Liechtenstein", "Albania", "Andorra", "Belarus", "Bosnia and Herzegovina", "Kosovo", "Moldova", "Monaco", "Montenegro", "North Macedonia", "San Marino", "Serbia", "Ukraine", "Vatican City"], "North America": ["United States", "Canada", "Mexico", "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Costa Rica", "Cuba", "Dominica", "Dominican Republic", "El Salvador", "Greenland", "Grenada", "Guatemala", "Haiti", "Honduras", "Jamaica", "Nicaragua", "Panama", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Trinidad and Tobago"], "Oceania": ["Australia", "New Zealand", "Fiji", "Kiribati", "Marshall Islands", "Micronesia", "Nauru", "Palau", "Papua New Guinea", "Samoa", "Somaliland", "Tonga", "Tuvalu", "Vanuatu"], "South America": ["Brazil", "Colombia", "Argentina", "Chile", "Bolivia", "Ecuador", "Falkland Islands", "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela"]};
+const CONT_VIEW = {"World": {"center": [0, 20], "zoom": 1.0}, "Africa": {"center": [20, 0], "zoom": 2.6}, "Asia": {"center": [95, 35], "zoom": 2.2}, "Europe": {"center": [20, 55], "zoom": 2.7}, "North America": {"center": [-100, 40], "zoom": 2.2}, "South America": {"center": [-60, -15], "zoom": 2.6}, "Oceania": {"center": [150, -20], "zoom": 2.8}};
+const DATA_PAIRS = [{"name": "Denmark", "value": 100.0}, {"name": "Belgium", "value": 91.0}, {"name": "France", "value": 91.0}, {"name": "Germany", "value": 91.0}, {"name": "Ireland", "value": 91.0}, {"name": "Italy", "value": 91.0}, {"name": "Netherlands", "value": 91.0}, {"name": "United Kingdom", "value": 91.0}, {"name": "Hungary", "value": 90.0}, {"name": "Norway", "value": 90.0}, {"name": "United States", "value": 86.0}, {"name": "Canada", "value": 83.0}, {"name": "Spain", "value": 81.0}, {"name": "Poland", "value": 80.0}, {"name": "Portugal", "value": 80.0}, {"name": "Sweden", "value": 80.0}, {"name": "China", "value": 71.0}, {"name": "Greece", "value": 71.0}, {"name": "Iceland", "value": 71.0}, {"name": "Australia", "value": 67.0}, {"name": "Bulgaria", "value": 66.0}, {"name": "Cyprus", "value": 66.0}, {"name": "Latvia", "value": 66.0}, {"name": "Romania", "value": 66.0}, {"name": "Slovakia", "value": 66.0}, {"name": "Switzerland", "value": 62.0}, {"name": "Austria", "value": 61.0}, {"name": "Croatia", "value": 58.0}, {"name": "New Zealand", "value": 57.0}, {"name": "Czechia", "value": 46.0}, {"name": "Estonia", "value": 46.0}, {"name": "Finland", "value": 46.0}, {"name": "Lithuania", "value": 46.0}, {"name": "Slovenia", "value": 46.0}, {"name": "Saudi Arabia", "value": 45.0}, {"name": "Thailand", "value": 45.0}, {"name": "Brazil", "value": 44.0}, {"name": "Japan", "value": 41.0}, {"name": "Mexico", "value": 39.0}, {"name": "South Africa", "value": 39.0}, {"name": "Luxembourg", "value": 36.0}, {"name": "Malta", "value": 36.0}, {"name": "Oman", "value": 35.0}, {"name": "South Korea", "value": 32.0}, {"name": "India", "value": 31.0}, {"name": "Algeria", "value": 30.0}, {"name": "Botswana", "value": 30.0}, {"name": "Egypt", "value": 30.0}, {"name": "Indonesia", "value": 30.0}, {"name": "Malaysia", "value": 30.0}, {"name": "Philippines", "value": 30.0}, {"name": "Russia", "value": 30.0}, {"name": "United Arab Emirates", "value": 30.0}, {"name": "Vietnam", "value": 30.0}, {"name": "Singapore", "value": 20.0}, {"name": "Colombia", "value": 14.0}, {"name": "Liechtenstein", "value": 12.0}, {"name": "Argentina", "value": 9.0}, {"name": "Djibouti", "value": 9.0}, {"name": "Gabon", "value": 9.0}, {"name": "Jordan", "value": 8.0}, {"name": "Chile", "value": 5.0}, {"name": "Israel", "value": 5.0}, {"name": "Kenya", "value": 5.0}, {"name": "Afghanistan", "value": 0.0}, {"name": "Albania", "value": 0.0}, {"name": "Andorra", "value": 0.0}, {"name": "Angola", "value": 0.0}, {"name": "Antigua and Barbuda", "value": 0.0}, {"name": "Armenia", "value": 0.0}, {"name": "Azerbaijan", "value": 0.0}, {"name": "Bahamas", "value": 0.0}, {"name": "Bahrain", "value": 0.0}, {"name": "Bangladesh", "value": 0.0}, {"name": "Barbados", "value": 0.0}, {"name": "Belarus", "value": 0.0}, {"name": "Belize", "value": 0.0}, {"name": "Benin", "value": 0.0}, {"name": "Bhutan", "value": 0.0}, {"name": "Bolivia", "value": 0.0}, {"name": "Bosnia and Herzegovina", "value": 0.0}, {"name": "Brunei", "value": 0.0}, {"name": "Burkina Faso", "value": 0.0}, {"name": "Burundi", "value": 0.0}, {"name": "Cabo Verde", "value": 0.0}, {"name": "Cambodia", "value": 0.0}, {"name": "Cameroon", "value": 0.0}, {"name": "Central African Republic", "value": 0.0}, {"name": "Chad", "value": 0.0}, {"name": "Comoros", "value": 0.0}, {"name": "Costa Rica", "value": 0.0}, {"name": "Cuba", "value": 0.0}, {"name": "Democratic Republic of the Congo", "value": 0.0}, {"name": "Dominica", "value": 0.0}, {"name": "Dominican Republic", "value": 0.0}, {"name": "Ecuador", "value": 0.0}, {"name": "El Salvador", "value": 0.0}, {"name": "Equatorial Guinea", "value": 0.0}, {"name": "Eritrea", "value": 0.0}, {"name": "Eswatini", "value": 0.0}, {"name": "Ethiopia", "value": 0.0}, {"name": "Falkland Islands", "value": 0.0}, {"name": "Fiji", "value": 0.0}, {"name": "Gambia", "value": 0.0}, {"name": "Georgia", "value": 0.0}, {"name": "Ghana", "value": 0.0}, {"name": "Greenland", "value": 0.0}, {"name": "Grenada", "value": 0.0}, {"name": "Guatemala", "value": 0.0}, {"name": "Guinea", "value": 0.0}, {"name": "Guinea-Bissau", "value": 0.0}, {"name": "Guyana", "value": 0.0}, {"name": "Haiti", "value": 0.0}, {"name": "Honduras", "value": 0.0}, {"name": "Iran", "value": 0.0}, {"name": "Iraq", "value": 0.0}, {"name": "Ivory Coast", "value": 0.0}, {"name": "Jamaica", "value": 0.0}, {"name": "Kazakhstan", "value": 0.0}, {"name": "Kiribati", "value": 0.0}, {"name": "Kosovo", "value": 0.0}, {"name": "Kuwait", "value": 0.0}, {"name": "Kyrgyzstan", "value": 0.0}, {"name": "Laos", "value": 0.0}, {"name": "Lebanon", "value": 0.0}, {"name": "Lesotho", "value": 0.0}, {"name": "Liberia", "value": 0.0}, {"name": "Libya", "value": 0.0}, {"name": "Madagascar", "value": 0.0}, {"name": "Malawi", "value": 0.0}, {"name": "Maldives", "value": 0.0}, {"name": "Mali", "value": 0.0}, {"name": "Marshall Islands", "value": 0.0}, {"name": "Mauritania", "value": 0.0}, {"name": "Mauritius", "value": 0.0}, {"name": "Micronesia", "value": 0.0}, {"name": "Moldova", "value": 0.0}, {"name": "Monaco", "value": 0.0}, {"name": "Mongolia", "value": 0.0}, {"name": "Montenegro", "value": 0.0}, {"name": "Morocco", "value": 0.0}, {"name": "Mozambique", "value": 0.0}, {"name": "Myanmar", "value": 0.0}, {"name": "Namibia", "value": 0.0}, {"name": "Nauru", "value": 0.0}, {"name": "Nepal", "value": 0.0}, {"name": "Nicaragua", "value": 0.0}, {"name": "Niger", "value": 0.0}, {"name": "Nigeria", "value": 0.0}, {"name": "North Korea", "value": 0.0}, {"name": "North Macedonia", "value": 0.0}, {"name": "Pakistan", "value": 0.0}, {"name": "Palau", "value": 0.0}, {"name": "Palestine", "value": 0.0}, {"name": "Panama", "value": 0.0}, {"name": "Papua New Guinea", "value": 0.0}, {"name": "Paraguay", "value": 0.0}, {"name": "Peru", "value": 0.0}, {"name": "Qatar", "value": 0.0}, {"name": "Republic of the Congo", "value": 0.0}, {"name": "Rwanda", "value": 0.0}, {"name": "Saint Kitts and Nevis", "value": 0.0}, {"name": "Saint Lucia", "value": 0.0}, {"name": "Saint Vincent and the Grenadines", "value": 0.0}, {"name": "Samoa", "value": 0.0}, {"name": "San Marino", "value": 0.0}, {"name": "Sao Tome and Principe", "value": 0.0}, {"name": "Senegal", "value": 0.0}, {"name": "Serbia", "value": 0.0}, {"name": "Seychelles", "value": 0.0}, {"name": "Sierra Leone", "value": 0.0}, {"name": "Somalia", "value": 0.0}, {"name": "Somaliland", "value": 0.0}, {"name": "South Sudan", "value": 0.0}, {"name": "Sri Lanka", "value": 0.0}, {"name": "Sudan", "value": 0.0}, {"name": "Suriname", "value": 0.0}, {"name": "Syria", "value": 0.0}, {"name": "Tajikistan", "value": 0.0}, {"name": "Tanzania", "value": 0.0}, {"name": "Timor-Leste", "value": 0.0}, {"name": "Togo", "value": 0.0}, {"name": "Tonga", "value": 0.0}, {"name": "Trinidad and Tobago", "value": 0.0}, {"name": "Tunisia", "value": 0.0}, {"name": "Turkey", "value": 0.0}, {"name": "Turkmenistan", "value": 0.0}, {"name": "Tuvalu", "value": 0.0}, {"name": "Uganda", "value": 0.0}, {"name": "Ukraine", "value": 0.0}, {"name": "Uruguay", "value": 0.0}, {"name": "Uzbekistan", "value": 0.0}, {"name": "Vanuatu", "value": 0.0}, {"name": "Vatican City", "value": 0.0}, {"name": "Venezuela", "value": 0.0}, {"name": "Western Sahara", "value": 0.0}, {"name": "Yemen", "value": 0.0}, {"name": "Zambia", "value": 0.0}, {"name": "Zimbabwe", "value": 0.0}];
+
+// safer way to get chart instance
+const chartDom = document.getElementById('gbf_map') || document.querySelector("div[id^='gbf_map']");
+const chart = echarts.getInstanceByDom(chartDom);
+
+// compute global max for visual mapping fallback
+const VM_GLOBAL_MAX = Math.max(...DATA_PAIRS.map(d => +d.value || 0), 1);
+
+// series.regions helper (hide other continents)
+function seriesRegionsFor(cont){
+  const bg = '#ffffff'; // chart container background
+  const keep = new Set(CONT_COUNTRIES[cont] || []);
+  const regions = [];
+  const allNames = new Set(RANK_DATA.map(d => d.Country));
+  allNames.forEach(name => {
+    if (cont !== 'World' && !keep.has(name)) {
+      regions.push({
+        name,
+        itemStyle: { areaColor: bg, borderColor: bg },
+        emphasis:  { itemStyle: { areaColor: bg, borderColor: bg } },
+        select:    { itemStyle: { areaColor: bg, borderColor: bg } }
+      });
+    } else {
+      regions.push({ name, itemStyle:{}, emphasis:{}, select:{} });
+    }
+  });
+  return regions;
+}
+
+// capsule min/max
+function updateCapsule(cont){
+  const rows = RANK_DATA.filter(d => cont==='World' ? true : d.Continent===cont);
+  if (!rows.length){ minLabel.textContent='0'; maxLabel.textContent='0'; return; }
+  const vals = rows.map(d => +d.GBF_Score || 0);
+  document.getElementById('minLabel').textContent = Math.min(...vals).toFixed(0);
+  document.getElementById('maxLabel').textContent = Math.max(...vals).toFixed(0);
+}
+
+// table (all countries; filter by continent)
+function renderTable(cont, q){
+  const tbody = document.getElementById('rankBody');
+  tbody.innerHTML = '';
+  const query = (q||'').toLowerCase();
+  let data = RANK_DATA.slice();
+  if (cont && cont!=='World') data = data.filter(d => d.Continent === cont);
+  if (query) data = data.filter(d => (d.Country||'').toLowerCase().includes(query));
+  data.sort((a,b)=> a.Rank - b.Rank);
+  data.forEach(d=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="text-align:center;">${d.Rank}</td>
+      <td>${d.Country}</td>
+      <td>${d.Continent||""}</td>
+      <td style="text-align:right;">${(d.GBF_Score||0).toFixed(2)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// switch continent (series.center/zoom) + keep visualMap for coloring
+function switchContinent(cont){
+  const view = CONT_VIEW[cont] || CONT_VIEW['World'];
+
+  // keep values for selected continent; set others to 0
+  const seriesData = DATA_PAIRS.map(d => ({
+    name: d.name,
+    value: (cont==='World' || (CONT_COUNTRIES[cont]||[]).includes(d.name)) ? d.value : 0
+  }));
+
+  // hide other continents
+  const regions = seriesRegionsFor(cont);
+
+  // compute local min/max for capsule + visual mapping
+  const currentVals = RANK_DATA.filter(d => cont==='World' ? true : d.Continent===cont)
+                               .map(d => +d.GBF_Score || 0);
+  const vmMin = currentVals.length ? Math.min(...currentVals) : 0;
+  const vmMax = currentVals.length ? Math.max(...currentVals) : VM_GLOBAL_MAX;
+
+  chart.setOption({
+    title: { text: 'GBF Enabler — ' + cont },
+    tooltip: { trigger: 'item', formatter: '{b}<br/>GBF Score: {c}' },
+    visualMap: [{
+      show: false,
+      min: vmMin,
+      max: vmMax,
+      inRange: { color: ['#E6F6FF', '#ADC8FF', '#5B8FF9', '#1E3A8A'] }
+    }],
+    series: [{
+      type: 'map',
+      map: 'world',
+      name: 'GBF Score',
+      data: seriesData,
+      roam: true,
+      center: view.center,
+      zoom: view.zoom,
+      regions: regions,
+      label: { show: false }
+    }]
+  }, true); // notMerge=true to enforce center/zoom
+
+  // 清空点击信息条
+  showCountryInfo(null);
+
+  updateCapsule(cont);
+  renderTable(cont, document.getElementById('searchBox').value);
+}
+
+// ---- 点击国家时显示得分 ----
+const infoWrap = document.getElementById('countryInfoWrap');
+const infoText = document.getElementById('countryInfo');
+
+function showCountryInfo(obj){
+  if(!obj){
+    infoWrap.style.display = 'none';
+    infoText.textContent = '';
+    return;
+  }
+  const name = obj.name || '';
+  const val  = (obj.value==null ? 0 : obj.value);
+  infoText.textContent = name + ' — GBF Score: ' + (Number(val).toFixed(2));
+  infoWrap.style.display = 'flex';
+}
+
+chart.on('click', function(params){
+  if(params && params.componentType === 'series' && params.seriesType === 'map'){
+    showCountryInfo({ name: params.name, value: params.value });
+  }
+});
+
+// events
+document.getElementById('continentSelect').addEventListener('change', e => {
+  switchContinent(e.target.value);
+});
+document.getElementById('searchBox').addEventListener('input', e => {
+  renderTable(document.getElementById('continentSelect').value, e.target.value);
+});
+
+// init
+switchContinent('World');
+</script>
+</body>
+</html>
